@@ -6,11 +6,15 @@
   "scripts": {
     "test": "pnpm build:parent && vitest run",
     "test:watch": "pnpm build:parent && vitest watch",
-    "build:parent": "cd .. && pnpm build"
+    "build:parent": "cd .. && pnpm build",
+    "test:concurrency": "vitest run concurrent-instances.test.ts"
   },
   "devDependencies": {
-    "@modelcontextprotocol/sdk": "^1.30.0",
-    "@types/node": "^22.20.1",
-    "vitest": "^3.2.7"
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@types/node": "^22.10.2",
+    "express": "^4.22.3",
+    "vitest": "^4.1.12",
+    "zod": "^4.6.6"
   }
 }
