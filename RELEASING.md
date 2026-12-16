@@ -47,12 +47,37 @@ To see what the fork carries on top of upstream: `git diff vX.Y.Z main`.
 git checkout main && git pull
 pnpm install --frozen-lockfile
 pnpm lint && pnpm knip && pnpm test
-npm publish --tag next
-git tag a8c-vX.Y.Z && git push origin a8c-vX.Y.Z
+npm publish --registry=https://registry.npmjs.org/
+git tag -a a8c-vX.Y.Z -m "@automattic/mcp-remote X.Y.Z, built on upstream mcp-remote vA.B.C"
+git push origin a8c-vX.Y.Z
 ```
 
-`npm publish` builds first, through `prepack`. Add `--dry-run` to see what would be uploaded.
+`npm publish` builds first, through `prepack`, and moves the `latest` dist-tag to the new version.
+Add `--dry-run` to see what would be uploaded.
 
-Always pass `--tag next`: without it npm moves `latest` to the new version. Installs that predate
-1.0.0 resolve `latest` and pass flags these builds no longer have, so `latest` stays on 0.1.50, the
-last release they work with. Anything that wants a current build pins its exact version.
+Name the registry explicitly. A machine whose default registry is a proxy or a mirror would
+otherwise try to publish there. If the publish asks you to log in, use
+`npm login --registry=https://registry.npmjs.org/`.
+
+npmjs can take a few minutes to show a version it has accepted. Create the GitHub release for the
+tag once `npm view @automattic/mcp-remote dist-tags --registry=https://registry.npmjs.org/` shows
+it.
+
+## Releases that change what `mcp-data` relies on
+
+`Automattic/mcp-data` installs `@latest`, so a release reaches a machine the next time `setup.sh`
+runs there, with whatever wrapper scripts that checkout has. The wrappers pass `--enable-proxy`,
+`--no-oauth`, `--header` with `${VAR}` values and `--instructions-file`.
+
+A release that changes or removes any of those must not go straight to `latest`:
+
+```bash
+npm publish --tag next --registry=https://registry.npmjs.org/
+```
+
+Get the matching wrapper change ready in mcp-data, test it against the `next` build, then merge it
+and move the tag together:
+
+```bash
+npm dist-tag add @automattic/mcp-remote@X.Y.Z latest --registry=https://registry.npmjs.org/
+```
