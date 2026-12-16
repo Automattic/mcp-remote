@@ -2,6 +2,14 @@
 
 Connect an MCP Client that only supports local (stdio) servers to a Remote MCP Server, with auth support:
 
+## About this fork
+
+This package is published as [`@automattic/mcp-remote`](https://www.npmjs.com/package/@automattic/mcp-remote). It is a fork of [`punkpeye/mcp-remote`](https://github.com/punkpeye/mcp-remote) (formerly `geelen/mcp-remote`) by Glen Maddern, and tracks its releases. It is versioned on its own; [RELEASING.md](RELEASING.md) lists the upstream release each version is built on. On top of upstream it adds:
+
+- `--instructions-file`, described under [Flags](#flags).
+
+Everything else in this README is upstream's and applies unchanged, with `@automattic/mcp-remote` in place of `mcp-remote` as the package to install. The command it installs is still `mcp-remote`. Bugs that are not specific to the changes above are best reported upstream.
+
 ## Why is this necessary?
 
 So far, the majority of MCP servers in the wild are installed locally, using the stdio transport. This has some benefits: both the client and the server can implicitly trust each other as the user has granted them both permission to run. Adding secrets like API keys can be done using environment variables and never leave your machine. And building on `npx` and `uvx` has allowed users to avoid explicit install steps, too.

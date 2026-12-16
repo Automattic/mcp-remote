@@ -1,6 +1,6 @@
 {
-  "name": "mcp-remote",
-  "version": "0.1.38",
+  "name": "@automattic/mcp-remote",
+  "version": "1.0.0",
   "description": "Remote proxy for Model Context Protocol, allowing local-only clients to connect to remote servers using oAuth",
   "keywords": [
     "mcp",
@@ -9,9 +9,16 @@
     "remote",
     "oauth"
   ],
-  "author": "Glen Maddern <glen@glenmaddern.com>",
+  "author": "Automattic Inc.",
+  "contributors": [
+    "Glen Maddern <glen@glenmaddern.com>",
+    "Anand Nalya"
+  ],
   "license": "MIT",
-  "repository": "https://github.com/punkpeye/mcp-remote",
+  "repository": "https://github.com/Automattic/mcp-remote",
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "files": [
     "dist",
